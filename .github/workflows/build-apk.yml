@@ -14,7 +14,6 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
 
-    # --- SCRIPT AJAIB: Ekstrak file ZIP otomatis ---
     - name: Extract project zip
       run: |
         unzip noycome.zip -d project-extracted
@@ -30,7 +29,7 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v3
       with:
-        gradle-version: '8.7' # <--- KUNCI PERBAIKAN: Paksa pakai Gradle 8.7
+        gradle-version: '9.3.1' # <--- GANTI KE 9.3.1 SESUAI PERMINTAAN ERROR
 
     - name: Generate Gradle Wrapper
       run: gradle wrapper
