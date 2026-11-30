@@ -18,7 +18,6 @@ jobs:
     - name: Extract project zip
       run: |
         unzip noycome.zip -d project-extracted
-        # Pindahkan semua isi folder hasil ekstrak ke root
         mv project-extracted/* .
         rm -rf project-extracted noycome.zip
 
@@ -30,6 +29,8 @@ jobs:
 
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v3
+      with:
+        gradle-version: '8.7' # <--- KUNCI PERBAIKAN: Paksa pakai Gradle 8.7
 
     - name: Generate Gradle Wrapper
       run: gradle wrapper
